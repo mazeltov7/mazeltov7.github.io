@@ -224,7 +224,7 @@
     {"id":"li-kinosaki","title":"志賀直哉『城の崎にて』","year":1917,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"怪我の養生中に蜂・鼠・蠑螈の死を凝視する心境を淡々と綴る短編。志賀の心境小説、白樺派の到達点。"},
     {"id":"li-tsukini-hoeru","title":"萩原朔太郎『月に吠える』","year":1917,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"病的な感性と口語自由詩のリズムで近代詩を一変させた詩集。「竹」「蛙よ」など、朔太郎の代表作。"},
     {"id":"li-jigokuhen","title":"芥川龍之介『地獄変』","year":1918,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"娘を業火に焼かれながら傑作の地獄変屏風を完成させる絵師良秀の物語。芸術至上主義のグロテスクを描く芥川中期の傑作。"},
-    {"id":"li-aruonna","title":"有島武郎『或る女』","year":1919,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"婚約者を捨て船上で見知らぬ男と恋に落ちる早月葉子の破滅を描く長編。大正期の自由な女性像を象徴する有島の代表作。"},
+    {"id":"li-aruonna","title":"有島武郎『或る女』","year":1919,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"近代的自我に目覚めた早月葉子が、在米の婚約者のもとへ向かう船中で事務長倉地にひかれ、上陸せずに帰国して破滅へ向かうまでを描く長編。国木田独歩の最初の妻、佐々城信子がモデル。"},
     {"id":"li-shinju-fujin","title":"菊池寛『真珠夫人』","year":1920,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"夫の死後に多くの男を翻弄する瑠璃子を描く新聞連載小説。通俗小説の本格的成立と「真珠夫人」型ヒロインを生む。"},
     {"id":"li-yabunonaka","title":"芥川龍之介『藪の中』","year":1922,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"山中で起きた武士殺害事件を七人の証言で語り、真相が永久に判明しない。後の黒澤明『羅生門』の原案、語りの相対性を確立。"},
     {"id":"li-niseni-doka","title":"江戸川乱歩『二銭銅貨』","year":1923,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本","summary":"暗号解読により真相が明かされる本格推理短編。江戸川乱歩のデビュー作で日本探偵小説の本格的出発点となる。"},
@@ -255,6 +255,9 @@
     {"id":"li-meian","title":"夏目漱石『明暗』","author":"夏目漱石","year":1916,"category":"literature","lane":"li_jp","region":"east_asia","where":"東京","summary":"手術を控えた会社員津田と新婚の妻お延の探り合いを軸に、金銭や虚栄をめぐる日常の人間関係に潜む我執を描いた、漱石の未完の絶筆。"},
     {"id":"li-ibsen-dollhouse","title":"イプセン『人形の家』","author":"イプセン","year":1879,"category":"literature","lane":"li_world","region":"western_europe","where":"コペンハーゲン刊（ノルウェー作家）","summary":"夫の病気の際に父の署名を偽造して借金した妻ノラが、秘密の露見を機に人形のような妻の立場を拒み、子どもを残して家を出るまでを描く。"},
     {"id":"li-hana","title":"芥川龍之介『鼻』","author":"芥川龍之介","year":1916,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本・池の尾","summary":"あごの下まで垂れる長い鼻に悩む高僧禅智内供が、鼻を短くしてかえって笑われる姿を通して、傷つく自尊心と傍観者の利己心を描く。"},
-    {"id":"ph-nitobe-bushido","title":"新渡戸稲造『武士道』","author":"新渡戸稲造","year":1900,"category":"philosophy","lane":"ph_jp","region":"north_america","where":"フィラデルフィア刊（英文）","summary":"日本人の道徳の基盤を武士道に求め、義・勇・仁・礼・誠・名誉・忠義などの徳目を、西洋の騎士道や古典と比べながら英語で説く。"}
+    {"id":"ph-nitobe-bushido","title":"新渡戸稲造『武士道』","author":"新渡戸稲造","year":1900,"category":"philosophy","lane":"ph_jp","region":"north_america","where":"フィラデルフィア刊（英文）","summary":"日本人の道徳の基盤を武士道に求め、義・勇・仁・礼・誠・名誉・忠義などの徳目を、西洋の騎士道や古典と比べながら英語で説く。"},
+    {"id":"ph-bergson-essai","title":"ベルクソン『意識に直接与えられたものについての試論』","author":"ベルクソン","year":1889,"category":"philosophy","lane":"ph_world","region":"western_europe","where":"パリ","summary":"意識が生きる質的な時間「持続」を、空間化された等質的な時間から区別し、自由を自我の全体から発する行為として捉え直したベルクソン最初の主著。『時間と自由』の題でも知られる。"},
+    {"id":"li-chuto","title":"芥川龍之介『偸盗』","author":"芥川龍之介","year":1917,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本・平安京","summary":"羅生門に群がる盗賊の世界を舞台に、盗賊の女沙金をめぐって反目する兄弟、太郎と次郎の愛憎を描く王朝物。"},
+    {"id":"ph-spengler-decline","title":"シュペングラー『西洋の没落』","author":"シュペングラー","year":1918,"yearEnd":1922,"category":"philosophy","lane":"ph_world","region":"western_europe","where":"ウィーン・ミュンヘン刊","summary":"八つの高度文化をそれぞれ生成と老化をたどる単位として比べる「世界史の形態学」により、西洋はすでに「文明」の段階にあるとして、その没落を予言した歴史哲学書。"}
   ]
 }
