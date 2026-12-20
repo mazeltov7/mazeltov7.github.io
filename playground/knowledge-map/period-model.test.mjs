@@ -63,10 +63,10 @@ test('カテゴリ・年代・読書の絞り込みを組み合わせる', () =>
   assert.equal(filterEntries(data.entries, details, { categories: new Set() }).length, 0);
 });
 
-test('全224項目と1945年末尾の全6項目を表示する', () => {
-  assert.equal(data.entries.length, 224);
-  assert.equal(new Set(data.entries.map(e => e.id)).size, 224);
-  assert.equal(filterEntries(data.entries, details, { range: data }).length, 224);
+test('全225項目と1945年末尾の全6項目を表示する', () => {
+  assert.equal(data.entries.length, 225);
+  assert.equal(new Set(data.entries.map(e => e.id)).size, 225);
+  assert.equal(filterEntries(data.entries, details, { range: data }).length, 225);
   const last = filterEntries(data.entries, details, { range: { start: 1945, end: 1945 } });
   assert.equal(last.filter(e => e.year === 1945).length, 6);
   assert.ok(last.some(e => e.id === 'jp-potsdam'));
@@ -85,13 +85,13 @@ test('どの横幅・期間でも年表のまとまりに欠落と重複がな�
   }
 });
 
-test('My Booksの42冊を49作品と未収録の1冊に接続し、合本でも冊数を重複させない', () => {
-  assert.equal(attached.bookCount, 42);
-  assert.equal(attached.entries.length, 225);
+test('My Booksの43冊を50作品と未収録の1冊に接続し、合本でも冊数を重複させない', () => {
+  assert.equal(attached.bookCount, 43);
+  assert.equal(attached.entries.length, 226);
   assert.equal(attached.entries.filter(e => e.isReading).length, 1);
-  assert.equal(attached.entries.filter(e => !e.isReading && e.bookRecords.length).length, 49);
-  assert.equal(filterEntries(attached.entries, details, {}).length, 224);
-  assert.equal(filterEntries(attached.entries, details, { reading: true, onlyRead: true }).length, 50);
+  assert.equal(attached.entries.filter(e => !e.isReading && e.bookRecords.length).length, 50);
+  assert.equal(filterEntries(attached.entries, details, {}).length, 225);
+  assert.equal(filterEntries(attached.entries, details, { reading: true, onlyRead: true }).length, 51);
   assert.equal(attached.entries.find(e => e.id === 'li-kokoro').bookRecords[0].title, 'こころ');
   assert.equal(attached.entries.find(e => e.id === 'li-kojin').year, 1913);
   assert.equal(attached.entries.find(e => e.id === 'li-kojin').bookRecords[0].publishedYear, 1914);
@@ -275,6 +275,31 @@ test('2026年12月に追加した4冊を作品の初出・刊行年へ接続し�
   assert.equal(attached.entries.some(e => [...e.bookRecords, ...(e.relatedBookRecords || [])].some(b => b.title === skipped)), false);
 });
 
+test('三太郎の日記は初刊から合本までを1項目にまとめ、期間外のファウストは巻別にMy Booksだけに残す', () => {
+  const matches = filterEntries(attached.entries, details, { reading: true, onlyRead: true, query: '三太郎' });
+  assert.equal(matches.length, 1);
+  const [entry] = matches;
+  assert.equal(entry.id, 'ph-abe-santaro');
+  assert.equal(entry.lane, 'ph_jp');
+  assert.equal(yearLabel(entry), '1914–1918');
+  assert.match(details[entry.id].publication, /1914年.*1915年.*1918年/);
+  assert.equal(entry.bookRecords.length, 1);
+  const [book] = entry.bookRecords;
+  assert.equal(book.title, '新版 合本 三太郎の日記');
+  assert.equal(book.author, '阿部次郎');
+  assert.equal(book.publishedYear, 1918);
+  assert.equal(book.readYear, '2026');
+  assert.equal(book.url, '../my-books/book.html?id=4047034398');
+
+  const faust = books['2026'].filter(b => b.title.startsWith('ファウスト'));
+  assert.deepEqual(faust.map(b => [bookKey(b), b.publishedYear]), [['4102015035', 1808], ['4102015043', 1832]]);
+  for (const volume of faust) {
+    assert.ok(!editorial.bookLinks.some(link => link.title === volume.title));
+    assert.ok(!attached.entries.some(e => [...e.bookRecords, ...(e.relatedBookRecords || [])]
+      .some(b => bookKey(b) === bookKey(volume))));
+  }
+});
+
 test('全体マップは読書追加から独立した98項目を保持する', () => {
   const world = read('./data.json'), worldDetails = read('./data.details.json');
   assert.equal(world.entries.length, 98);
@@ -284,7 +309,7 @@ test('全体マップは読書追加から独立した98項目を保持する', 
   // 読書追加で作った項目は時代別ページに残り、全体マップには入らない。
   for (const id of ['li-maihime', 'li-ougai-utakata', 'li-abe', 'li-sansho', 'li-takase', 'li-yujo', 'li-omedeta', 'ph-nishida',
     'li-wakai', 'li-himitsu', 'li-meian', 'li-ibsen-dollhouse', 'li-hana', 'ph-nitobe-bushido',
-    'ph-bergson-essai', 'li-chuto', 'ph-spengler-decline']) {
+    'ph-bergson-essai', 'li-chuto', 'ph-spengler-decline', 'ph-abe-santaro']) {
     assert.ok(byId.has(id), id);
     assert.equal(world.entries.some(e => e.id === id), false, id);
   }

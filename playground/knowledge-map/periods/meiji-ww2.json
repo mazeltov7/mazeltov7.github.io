@@ -258,6 +258,7 @@
     {"id":"ph-nitobe-bushido","title":"新渡戸稲造『武士道』","author":"新渡戸稲造","year":1900,"category":"philosophy","lane":"ph_jp","region":"north_america","where":"フィラデルフィア刊（英文）","summary":"日本人の道徳の基盤を武士道に求め、義・勇・仁・礼・誠・名誉・忠義などの徳目を、西洋の騎士道や古典と比べながら英語で説く。"},
     {"id":"ph-bergson-essai","title":"ベルクソン『意識に直接与えられたものについての試論』","author":"ベルクソン","year":1889,"category":"philosophy","lane":"ph_world","region":"western_europe","where":"パリ","summary":"意識が生きる質的な時間「持続」を、空間化された等質的な時間から区別し、自由を自我の全体から発する行為として捉え直したベルクソン最初の主著。『時間と自由』の題でも知られる。"},
     {"id":"li-chuto","title":"芥川龍之介『偸盗』","author":"芥川龍之介","year":1917,"category":"literature","lane":"li_jp","region":"east_asia","where":"日本・平安京","summary":"羅生門に群がる盗賊の世界を舞台に、盗賊の女沙金をめぐって反目する兄弟、太郎と次郎の愛憎を描く王朝物。"},
-    {"id":"ph-spengler-decline","title":"シュペングラー『西洋の没落』","author":"シュペングラー","year":1918,"yearEnd":1922,"category":"philosophy","lane":"ph_world","region":"western_europe","where":"ウィーン・ミュンヘン刊","summary":"八つの高度文化をそれぞれ生成と老化をたどる単位として比べる「世界史の形態学」により、西洋はすでに「文明」の段階にあるとして、その没落を予言した歴史哲学書。"}
+    {"id":"ph-spengler-decline","title":"シュペングラー『西洋の没落』","author":"シュペングラー","year":1918,"yearEnd":1922,"category":"philosophy","lane":"ph_world","region":"western_europe","where":"ウィーン・ミュンヘン刊","summary":"八つの高度文化をそれぞれ生成と老化をたどる単位として比べる「世界史の形態学」により、西洋はすでに「文明」の段階にあるとして、その没落を予言した歴史哲学書。"},
+    {"id":"ph-abe-santaro","title":"阿部次郎『三太郎の日記』","author":"阿部次郎","year":1914,"yearEnd":1918,"category":"philosophy","lane":"ph_jp","region":"east_asia","where":"日本","summary":"理想と日々の行いの隔たりを、三太郎という人物に託して見つめた随筆評論集。旧制高校の学生に広く読まれ、大正期の教養主義を代表する一冊となった。"}
   ]
 }
