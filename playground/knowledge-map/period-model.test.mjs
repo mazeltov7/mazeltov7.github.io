@@ -63,10 +63,10 @@ test('カテゴリ・年代・読書の絞り込みを組み合わせる', () =>
   assert.equal(filterEntries(data.entries, details, { categories: new Set() }).length, 0);
 });
 
-test('全225項目と1945年末尾の全6項目を表示する', () => {
-  assert.equal(data.entries.length, 225);
-  assert.equal(new Set(data.entries.map(e => e.id)).size, 225);
-  assert.equal(filterEntries(data.entries, details, { range: data }).length, 225);
+test('全228項目と1945年末尾の全6項目を表示する', () => {
+  assert.equal(data.entries.length, 228);
+  assert.equal(new Set(data.entries.map(e => e.id)).size, 228);
+  assert.equal(filterEntries(data.entries, details, { range: data }).length, 228);
   const last = filterEntries(data.entries, details, { range: { start: 1945, end: 1945 } });
   assert.equal(last.filter(e => e.year === 1945).length, 6);
   assert.ok(last.some(e => e.id === 'jp-potsdam'));
@@ -85,13 +85,13 @@ test('どの横幅・期間でも年表のまとまりに欠落と重複がな�
   }
 });
 
-test('My Booksの43冊を50作品と未収録の1冊に接続し、合本でも冊数を重複させない', () => {
-  assert.equal(attached.bookCount, 43);
-  assert.equal(attached.entries.length, 226);
+test('My Booksの46冊を53作品と自動表示の1冊に接続し、合本でも冊数を重複させない', () => {
+  assert.equal(attached.bookCount, 46);
+  assert.equal(attached.entries.length, 229);
   assert.equal(attached.entries.filter(e => e.isReading).length, 1);
-  assert.equal(attached.entries.filter(e => !e.isReading && e.bookRecords.length).length, 50);
-  assert.equal(filterEntries(attached.entries, details, {}).length, 225);
-  assert.equal(filterEntries(attached.entries, details, { reading: true, onlyRead: true }).length, 51);
+  assert.equal(attached.entries.filter(e => !e.isReading && e.bookRecords.length).length, 53);
+  assert.equal(filterEntries(attached.entries, details, {}).length, 228);
+  assert.equal(filterEntries(attached.entries, details, { reading: true, onlyRead: true }).length, 54);
   assert.equal(attached.entries.find(e => e.id === 'li-kokoro').bookRecords[0].title, 'こころ');
   assert.equal(attached.entries.find(e => e.id === 'li-kojin').year, 1913);
   assert.equal(attached.entries.find(e => e.id === 'li-kojin').bookRecords[0].publishedYear, 1914);
@@ -300,6 +300,42 @@ test('三太郎の日記は初刊から合本までを1項目にまとめ、期�
   }
 });
 
+test('西洋の没落は1作品2冊、芥川の合本は2作品1冊、古代研究は民俗学篇第一の刊行年に接続する', () => {
+  const search = query => filterEntries(attached.entries, details, { reading: true, onlyRead: true, query });
+  const results = search('西洋の没落');
+  assert.deepEqual(results.map(e => e.id), ['ph-spengler-decline']);
+  assert.equal(yearLabel(results[0]), '1918–1922');
+  assert.deepEqual(results[0].bookRecords.map(b => [b.title, b.publishedYear, bookKey(b)]), [
+    ['西洋の没落 I', 1918, '4121601742'], ['西洋の没落 II', 1922, '4121601750'],
+  ]);
+
+  const stories = search('戯作三昧・一塊の土');
+  assert.deepEqual(stories.map(e => [e.id, e.year]), [['li-gesaku-zanmai', 1917], ['li-akutagawa-tsuchi', 1924]]);
+  for (const story of stories) {
+    assert.equal(story.lane, 'li_jp');
+    assert.equal(story.bookRecords.length, 1);
+    const [book] = story.bookRecords;
+    assert.ok(book.isCollection);
+    assert.equal(book.publishedYear, undefined);
+    assert.equal(book.url, '../my-books/book.html?id=B0D91GBDSL');
+  }
+
+  const folklore = search('古代研究 I 民俗学篇1');
+  assert.deepEqual(folklore.map(e => [e.id, e.lane, e.year]), [['ph-orikuchi-kodai-minzoku-1', 'ph_jp', 1929]]);
+  assert.deepEqual(folklore[0].bookRecords.map(b => [bookKey(b), b.publishedYear]), [['B01MSZMGYH', 1929]]);
+  for (const { id, year } of [...stories, ...folklore]) {
+    assert.ok(details[id].publication.includes(String(year)));
+    assert.ok(details[id].authorBio.summary && details[id].sourceIds.length && details[id].themes.length);
+  }
+
+  for (const key of ['4575154660', '4043302002']) {
+    const book = books['2026'].find(b => bookKey(b) === key);
+    assert.ok(book && book.publishedYear > data.end);
+    assert.ok(!editorial.bookLinks.some(link => link.title === book.title));
+    assert.ok(!attached.entries.some(e => [...e.bookRecords, ...(e.relatedBookRecords || [])].some(b => bookKey(b) === key)));
+  }
+});
+
 test('全体マップは読書追加から独立した98項目を保持する', () => {
   const world = read('./data.json'), worldDetails = read('./data.details.json');
   assert.equal(world.entries.length, 98);
@@ -309,7 +345,8 @@ test('全体マップは読書追加から独立した98項目を保持する', 
   // 読書追加で作った項目は時代別ページに残り、全体マップには入らない。
   for (const id of ['li-maihime', 'li-ougai-utakata', 'li-abe', 'li-sansho', 'li-takase', 'li-yujo', 'li-omedeta', 'ph-nishida',
     'li-wakai', 'li-himitsu', 'li-meian', 'li-ibsen-dollhouse', 'li-hana', 'ph-nitobe-bushido',
-    'ph-bergson-essai', 'li-chuto', 'ph-spengler-decline', 'ph-abe-santaro']) {
+    'ph-bergson-essai', 'li-chuto', 'ph-spengler-decline', 'ph-abe-santaro',
+    'li-gesaku-zanmai', 'li-akutagawa-tsuchi', 'ph-orikuchi-kodai-minzoku-1']) {
     assert.ok(byId.has(id), id);
     assert.equal(world.entries.some(e => e.id === id), false, id);
   }
